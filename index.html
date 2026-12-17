@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>発信</title>
+<style>body{margin:0;font:18px/1.5 -apple-system,"Hiragino Sans",sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;background:#fff;color:#13242e}
+a{display:block;margin:16px auto;padding:18px 28px;border-radius:12px;background:#c30f70;color:#fff;font-weight:700;font-size:22px;text-decoration:none}
+#n{font-size:34px;font-weight:800}p{color:#4b616d;font-size:15px}</style></head>
+<body><div><div id="n"></div><a id="c" href="#">電話をかける</a><p>電話が開いたら、この画面は閉じてClaudeに戻ってください。</p></div>
+<script>
+{const p=decodeURIComponent(location.hash.slice(1)).replace(/[^0-9+]/g,'');
+document.getElementById('n').textContent=p||'番号がありません';
+if(p){const t='tel:'+p;document.getElementById('c').href=t;location.href=t}}
+</script></body></html>
