@@ -10,9 +10,9 @@ a{display:block;margin:16px auto;padding:18px 28px;border-radius:12px;background
 const p=decodeURIComponent(location.hash.slice(1)).replace(/[^0-9+]/g,'');
 const n=document.getElementById('n'),c=document.getElementById('c');
 n.textContent=p||'番号がありません';
-let gone=false;
+let gone=false,back=false;
 // 電話アプリへ移ったら印を付け、戻ってきたらClaudeを開き、このタブを閉じる
-document.addEventListener('visibilitychange',()=>{if(document.hidden){gone=true;return}
- if(gone){gone=false;try{window.close()}catch(e){}setTimeout(()=>{location.replace(BACK)},300)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(back){try{window.close()}catch(e){}}else gone=true;return}
+ if(gone){gone=false;back=true;location.href=BACK}});
 if(p){const t='tel:'+(p.startsWith('186')||p.startsWith('+')?p:'186'+p);c.href=t;location.href=t}}
 </script></body></html>
