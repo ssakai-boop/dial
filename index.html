@@ -8,5 +8,5 @@ a{display:block;margin:16px auto;padding:18px 28px;border-radius:12px;background
 <script>
 {const p=decodeURIComponent(location.hash.slice(1)).replace(/[^0-9+]/g,'');
 document.getElementById('n').textContent=p||'番号がありません';
-if(p){const t='tel:'+p;document.getElementById('c').href=t;location.href=t}}
+if(p){const t='tel:'+(p.startsWith('186')||p.startsWith('+')?p:'186'+p);document.getElementById('c').href=t;location.href=t}}
 </script></body></html>
